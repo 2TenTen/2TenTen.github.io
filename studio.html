@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · TenTen's river</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f3f5fa;color:#1d2235;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:948px;margin:0 auto;padding:24px 16px 0}
+.win{background:#fff;border:1px solid #d9deec;border-radius:12px;margin:0 0 20px;overflow:hidden}
+header.win{display:flex;align-items:center;gap:20px;padding:18px 28px;border-top:4px solid #e0a43a}
+header h1{margin:0;font-size:34px;line-height:1.2}header p{margin:4px 0 0;color:#454c66}header img{margin-left:auto;image-rendering:pixelated}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+nav a{background:#fff;border:1px solid #cfd5e6;border-radius:8px;color:#1d2235;text-decoration:none;padding:5px 13px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{border-color:#e0a43a;background:#fff6e4}
+.map{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 24px}
+.map image[href*="/me-"],.thumb img+img{image-rendering:pixelated}
+.pin rect{fill:#fff}.pin text{font-size:16px;font-weight:600;fill:#1d2235}
+a:hover .pin,a:focus-visible .pin{transform:translateY(-4px)}a:hover rect,a:focus-visible rect{fill:#ffe7b3}
+.bar{padding:18px 28px 0;display:flex;flex-direction:column-reverse}
+h2{margin:0;font-size:25px;line-height:1.3}.bar span{font-size:13px;font-weight:700;color:#8a5a06}
+.in{display:flex;gap:28px;padding:4px 28px 18px;align-items:flex-start}
+.thumb{position:relative;width:200px;height:224px;flex:none}.thumb img{position:absolute;left:0;top:0}
+.text{flex:1;min-width:0}.text p,.text ul{margin:10px 0}ul{padding-left:20px}li{margin:3px 0}
+dl{margin:8px 0}dt{font-weight:700;border-top:1px solid #e4e8f2;padding-top:10px;margin-top:10px}dd{margin:0;color:#454c66}
+a{color:#1457a8}
+.post strong{display:block}.post span{font-size:14px;color:#5d647c}
+.soon{display:inline-block;border:1px dashed #9aa1b9;border-radius:6px;padding:0 10px;margin:0 4px 6px 0;font-size:14px;color:#5d647c}
+footer{border-top:1px solid #d9deec;text-align:center;color:#5d647c;font-size:14px;padding:18px 12px 26px;margin-top:28px}
+@media(max-width:640px){.in{flex-direction:column;align-items:center;padding:4px 18px 16px}.text{width:100%}header.win{padding:14px 18px}header h1{font-size:30px}header img{width:58px;height:auto}.bar{padding:16px 18px 0}.pin text{font-size:24px}.pin rect{height:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;background:#fff6e4;border:1px solid #ecd5a4;border-radius:8px;padding:3px 10px;font-size:14px;margin:0}
+.flow li::before{content:counter(s)" ";font-weight:700;color:#8a5a06}
+.lane{padding:14px 28px 18px}.lane h3{margin:0;font-size:19px}.lane p{margin:2px 0;color:#454c66}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+.col{background:#e8ebf5;border-radius:12px;padding:10px}.col h3{margin:2px 4px 10px;font-size:15px}
+.card{background:#fff;border:1px solid #d9deec;border-radius:8px;padding:8px 10px;margin:0 0 8px;font-size:15px;line-height:1.45}
+.card span{display:block;font-size:12px;font-weight:700;color:#8a5a06}
+h2.out{margin:8px 0 12px}
+@media(max-width:760px){.board{grid-template-columns:1fr}.lane{padding:12px 18px 16px}}
+</style></head><body><div class="wrap">
+<header class="win"><div><h1>The studio</h1><p>How my channels get made, and what I'm working on.</p></div><img src="img/me-stage.png" alt="" width="70" height="77"></header>
+<nav><a href="./">Back to the island</a><a href="#board">Board</a><a href="#pipelines">Pipelines</a></nav>
+<h2 class="out" id="board">Board</h2><div class="board" id="cols"></div>
+<h2 class="out" id="pipelines">Pipelines</h2>
+<section class="win lane"><h3>TCG Meta</h3><p>Animated stories about cards that changed their game. AI-made, approved by me before upload.</p><ol class="flow"><li>Research</li><li>Script</li><li>Images and proof</li><li>Voice</li><li>Video</li><li>Thumbnail</li><li>My approval</li><li>Upload</li><li>Analytics</li></ol></section>
+<section class="win lane"><h3>2TenTCG</h3><p>My own card game channel. I'm on camera, agents help with the edit.</p><ol class="flow"><li>Record a take</li><li>Board animation and edit</li><li>My review</li><li>Package</li><li>Publish</li></ol></section>
+<section class="win lane"><h3>2TenVT</h3><p>My VTuber channel. No generative AI in anything you see.</p><ol class="flow"><li>Stream or record</li><li>Pick moments</li><li>Edit with real frames and commissioned art</li><li>My review</li><li>Publish</li></ol></section>
+<section class="win lane"><h3>2TenSleep</h3><p>Clips from my streams. Still being built.</p><ol class="flow"><li>Download the stream</li><li>Transcribe</li><li>Pick the good moments</li><li>Render</li><li>Private upload</li><li>Review</li></ol></section>
+<section class="win lane"><h3>imtenten1010</h3><p>My original channel: gacha game and MMO guides, 100,000+ subscribers. <a href="https://www.youtube.com/@imtenten1010">Watch on YouTube</a></p></section>
+<section class="win lane"><h3>Twitch: 2tenVT</h3><p>Where I stream. These streams feed the clips. <a href="https://www.twitch.tv/2tenVT">Watch on Twitch</a></p></section>
+<footer>MapleStory character art <span style='font-family:system-ui'>©</span> NEXON.</footer></div>
+<script src="board.js"></script>
+<script>
+const cols=document.getElementById('cols');
+for(const [name,cards] of Object.entries(BOARD)){
+  const c=document.createElement('div');c.className='col';
+  const h=document.createElement('h3');h.textContent=name+' · '+cards.length;c.append(h);
+  for(const [ch,text] of cards){const d=document.createElement('div');d.className='card';
+    const s=document.createElement('span');s.textContent=ch;d.append(s,text);c.append(d);}
+  cols.append(c);
+}
+</script></body></html>
